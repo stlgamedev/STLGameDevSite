@@ -38,5 +38,15 @@
     "eventUrl": "",
     "meetupEventId": "317001913",
     "imageUrl": "https://secure.meetupstatic.com/photos/event/5/6/0/c/600_536362028.jpeg"
+  },
+  {
+    "title": "Global Game Jam 2027",
+    "description": "<p>We are excited to announce <a href=\"https://globalgamejam.org/\" target=\"_blank\">Global Game Jam</a> 2027! Team up with local creators and make a game over the weekend! This event is open to ALL creators, students, beginners and pros alike (and remote friends too)!</p><p><strong>SAVE THE DATE! MORE INFO WILL BE ANNOUNCED SOON™️</strong></p><p></p>For full details, including the address, and to RSVP see: https://www.meetup.com/st-louis-game-developers/events/317660969",
+    "location": "",
+    "dateTime": "2027-01-29T17:00:00.000-06:00",
+    "endTime": "2027-01-31T19:00:00.000-06:00",
+    "eventUrl": "",
+    "meetupEventId": "317660969",
+    "imageUrl": "https://secure.meetupstatic.com/photos/event/8/9/f/600_533042207.jpeg"
   }
 ]
