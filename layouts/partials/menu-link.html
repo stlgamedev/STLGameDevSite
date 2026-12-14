@@ -1,0 +1,8 @@
+{{- $url := .URL -}}
+{{- /* Keep the canonical routes. Use direct static files for the two
+       navigational links affected by intermittent empty Pages responses. */ -}}
+{{- if or (eq .PageRef "/events") (eq .PageRef "/directory") -}}
+  {{- printf "%s/index.html" (strings.TrimSuffix "/" $url) -}}
+{{- else -}}
+  {{- $url -}}
+{{- end -}}

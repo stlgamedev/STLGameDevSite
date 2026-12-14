@@ -16,7 +16,7 @@
                 <nav class="navbar navbar-expand-lg container-fluid px-4 py-2 d-flex flex-row g-3 align-items-end">
 
                     <a class="navbar-brand me-auto flex-grow-1 flex-sm-grow-0 " href="{{ .Site.Home.RelPermalink }}">
-                        {{ with resources.Get "images/stlgd-logo.svg" }}
+                        {{ with resources.Get "images/stlgd-logo.svg" | fingerprint "sha256" }}
                         <img src="{{ .RelPermalink }}" class="top-nav-logo" alt="STLGameDev Logo" id="title-logo" />
                         {{ end }}
                     </a>
