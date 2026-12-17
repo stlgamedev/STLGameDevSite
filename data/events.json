@@ -18,5 +18,15 @@
     "eventUrl": "",
     "meetupEventId": "317660969",
     "imageUrl": "https://secure.meetupstatic.com/photos/event/7/d/d/a/600_537392218.jpeg"
+  },
+  {
+    "title": "Mizzou Game Jam 2027",
+    "description": "The Mizzou Game Jam is an annual event held in <span>University of Missouri </span><span>Columbia, MO</span>. Participants form teams across skill levels and disciplines, receive a theme, and build something playable from scratch. Mentors with real industry experience are in the room. Meals are provided. The rest is up to you.  <br><b><u><br></u></b><u>WHERE:</u> The Reflector, 201 Townsend Hall <br>Mizzou (University of Missouri-Columbia, MO) <br><u><br>WHEN</u>: February 19-21, 2027 <br>Check in is Friday at 4 PM; Jam Kickoff at 5:00 PM<br><br>For full details go to: <a href=\"https://adroit.missouri.edu/team-up-with-us/game-jam/\" target=\"_blank\">https://adroit.missouri.edu/team-up-with-us/game-jam/</a>",
+    "location": "Townsend Hall, Columbia, MO 65211, USA",
+    "dateTime": "2027-02-19T16:00:00.000-06:00",
+    "endTime": "2027-02-21T18:00:00.000-06:00",
+    "eventUrl": "",
+    "meetupEventId": "",
+    "imageUrl": ""
   }
 ]
