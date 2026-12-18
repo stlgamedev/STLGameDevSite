@@ -21,9 +21,23 @@
     const imageURLs = [{{ range resources.Match "images/photos/*.*" }}"{{ .RelPermalink }}", {{ end }}];
 
     $(document).ready(function () {
-        var randomIndex = Math.floor(Math.random() * imageURLs.length);
+        const header = document.getElementById('home-header');
+        if (!header || imageURLs.length === 0) return;
 
-        $('#home-header').css('background-image', 'url(' + imageURLs[randomIndex] + ')');
+        const first = Math.floor(Math.random() * imageURLs.length);
+
+        // A host or cache can return an empty image even with HTTP 200.
+        // Only apply a background after the browser has loaded it.
+        function tryPhoto(attempt) {
+            if (attempt >= imageURLs.length) return;
+            const url = imageURLs[(first + attempt) % imageURLs.length];
+            const photo = new Image();
+            photo.onload = () => { header.style.backgroundImage = 'url("' + url + '")'; };
+            photo.onerror = () => tryPhoto(attempt + 1);
+            photo.src = url;
+        }
+
+        tryPhoto(0);
     });
 </script>
 {{ end }}
@@ -129,7 +143,7 @@
                     {{ partial "next-event.html" . }}
                 </div>
                 <div class="card-footer justify-content-end d-flex"><a class="btn btn-primary btn-sm rounded "
-                        href="events">More
+                        href="{{ "events/index.html" | relURL }}">More
                         Events</a>
                 </div>
             </div>

@@ -8,7 +8,7 @@
       {{- partial "inline/footer-menu/walk.html" (dict "page" $page "menuEntries" .) }}
     </ul>
     {{- end }}
-    <p class="text-center ">© 2024 - {{ now.Year }} STLGameDev {{ partial "stlgd-icon.html" (dict "size" "24" "class" "") }}</p>
+    <p class="text-center ">c 2024 - {{ now.Year }} STLGameDev {{ partial "stlgd-icon.html" (dict "size" "24" "class" "") }}</p>
   
 </div>
 
@@ -26,7 +26,7 @@
   data-bs-placement="bottom{{ end }}">
   <a class="nav-link {{ if .Params.disabled }}disabled" {{ else }}{{ if $page.IsMenuCurrent .Menu . }}active"
     aria-current="page{{- else if $page.HasMenuCurrent .Menu . }} ancestor" aria-current="true{{- end -}}"
-    href=" {{ .URL }}" {{ end }}>{{ $name }}</a>
+    href="{{ partial "menu-link.html" . }}" {{ end }}>{{ $name }}</a>
 </li>
 {{- end }}
 {{- end }}
