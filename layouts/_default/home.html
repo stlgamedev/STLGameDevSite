@@ -32,22 +32,26 @@
             <a class="d-inline-block text-decoration-underline" href="{{ relURL "about/" }}">Learn more</a></p>
         <strong>Let’s make something great together!</strong>
         {{ partial "community-links.html" . }}
+        <nav class="home-social d-flex flex-wrap justify-content-around w-100" aria-label="Social media">
+            {{ $socials := slice
+                (dict "name" "Meetup" "icon" "meetup" "url" "https://www.meetup.com/st-louis-game-developers/")
+                (dict "name" "Facebook" "icon" "facebook" "url" "https://www.facebook.com/groups/stlgamedev")
+                (dict "name" "X" "icon" "x-twitter" "url" "https://x.com/stlgamedev")
+                (dict "name" "Bluesky" "icon" "bluesky" "url" "https://bsky.app/profile/stlgame.dev")
+                (dict "name" "Instagram" "icon" "instagram" "url" "https://www.instagram.com/stlgamedev")
+                (dict "name" "YouTube" "icon" "youtube" "url" "https://www.youtube.com/@stlgame-dev")
+            }}
+            {{ range $socials }}
+            <a href="{{ .url }}" target="_blank" rel="noopener" aria-label="{{ .name }}" title="{{ .name }}">
+                <i class="fa-brands fa-{{ .icon }}" aria-hidden="true"></i>
+            </a>
+            {{ end }}
+        </nav>
     </div>
 </div>
 {{ end }}
 
 {{ define "main" }}
-<nav class="home-social card site-panel" aria-label="Social media">
-    <div class="d-flex mx-auto w-100">
-        <a href="https://www.meetup.com/st-louis-game-developers/" target="_blank" rel="noopener" aria-label="Meetup"><i class="fa-brands fa-meetup"></i></a>
-        <a href="https://www.facebook.com/groups/stlgamedev" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
-        <a href="https://x.com/stlgamedev" target="_blank" rel="noopener" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
-        <a href="https://bsky.app/profile/stlgame.dev" target="_blank" rel="noopener" aria-label="Bluesky"><i class="fa-brands fa-bluesky"></i></a>
-        <a href="https://www.instagram.com/stlgamedev" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-        <a href="https://www.youtube.com/@stlgame-dev" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
-    </div>
-</nav>
-
 <div class="home-grid d-grid">
     {{ range first 1 (where site.RegularPages "Type" "news").ByDate.Reverse }}
         {{ partial "home-article.html" . }}

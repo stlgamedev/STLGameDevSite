@@ -37,7 +37,7 @@
 
 .home-about {
     gap: clamp(12px, 1.54vw, 20px);
-    padding: clamp(20px, 2.75vw, 36px);
+    padding: var(--gap) clamp(20px, 2.75vw, 36px) 14px;
     font-size: clamp(15px, 1.77vw, 22px);
     line-height: 1.48;
     text-wrap: pretty;
@@ -47,15 +47,16 @@
 }
 
 .home-social {
-    margin-bottom: var(--gap);
-    padding: clamp(4px, .6vw, 9px) var(--pad);
-    div { max-width: 880px; }
     a {
-        flex: 1;
         display: grid;
         place-items: center;
-        min-height: 44px;
-        font-size: clamp(22px, 2.45vw, 30px);
+        width: 44px;
+        height: 44px;
+        border-radius: 6px;
+        font-size: clamp(22px, 2.2vw, 28px);
+
+        &:hover, &:focus-visible { background: $site-border; color: $color-yellow; }
+        &:focus-visible { outline: 3px solid white; }
     }
 }
 
@@ -105,7 +106,7 @@
 
 @media (max-width: 850px) {
     .home-intro { grid-template-columns: 49% 51%; }
-    .home-about { padding: 2.65vw; }
+    .home-about { padding-inline: 2.65vw; }
     .home-grid { grid-template-columns: minmax(0, 1.52fr) minmax(0, 1fr); }
 }
 
@@ -115,16 +116,13 @@
     .home-about {
         align-items: center;
         text-align: center;
-        padding: 20px max(20px, 5vw);
+        padding: 20px max(20px, 5vw) 12px;
         font-size: 16px;
     }
 
-    .home-about .community-links {
-        max-width: 475px;
-        a { font-size: clamp(14px, 4.1vw, 19px); min-height: 49px; }
-    }
+    .home-about .community-links, .home-social { max-width: 475px; }
+    .home-about .community-links a { font-size: clamp(14px, 4.1vw, 19px); min-height: 49px; }
 
-    .home-social { padding: 2px 10px; }
     .home-grid {
         grid-template-columns: minmax(0, 1fr);
         grid-template-areas: "news" "event" "roundup" "blog";
