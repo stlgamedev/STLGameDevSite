@@ -1,14 +1,14 @@
 {{ define "main" }}
-<div class="page-stack event-list">
+<div class="page-stack d-flex flex-column event-list">
     {{ $month := "" }}
     {{ range partialCached "upcoming-events.html" . }}
         {{ $date := time.Format "January 2006" .dateTime }}
         {{ if ne $date $month }}
             {{ $month = $date }}
-            <h2 class="event-month">{{ $month }}</h2>
+            <h2 class="event-month hstack">{{ $month }}</h2>
         {{ end }}
-        <article class="site-panel" id="{{ .id }}">
-            <div class="panel-heading">
+        <article class="card site-panel" id="{{ .id }}">
+            <div class="card-header">
                 <h3>{{ .title }}</h3>
                 {{ if .url }}
                 <a class="site-button" href="{{ .url }}" target="_blank" rel="noopener">
@@ -16,14 +16,14 @@
                 </a>
                 {{ end }}
             </div>
-            <div class="panel-content event-body">
+            <div class="card-body event-body d-grid align-items-start">
                 {{ $fallback := "generic" }}
                 {{ if strings.Contains .title "Social" }}{{ $fallback = "social" }}{{ end }}
                 {{ if strings.Contains .title "Share & Play" }}{{ $fallback = "demos" }}{{ end }}
                 {{ $image := resources.Get (printf "images/events/event-%s.png" $fallback) }}
-                <img src="{{ .imageUrl | default $image.RelPermalink }}" alt="" loading="lazy">
+                <img class="w-100 object-fit-contain" src="{{ .imageUrl | default $image.RelPermalink }}" alt="" loading="lazy">
                 <div class="event-description">
-                    <div class="event-info">{{ partial "event-details.html" . }}</div>
+                    <div class="event-info d-grid">{{ partial "event-details.html" . }}</div>
                     {{ $description := .description }}
                     {{ if .meetupEventId }}
                         {{/* The calendar repeats the Meetup link below the description. */}}
@@ -34,7 +34,7 @@
             </div>
         </article>
     {{ else }}
-        <div class="site-panel panel-content text-center">
+        <div class="card site-panel card-body vstack text-center">
             <p>No upcoming events.</p>
             <a href="https://www.meetup.com/st-louis-game-developers/">Visit STLGameDev on Meetup</a>
         </div>

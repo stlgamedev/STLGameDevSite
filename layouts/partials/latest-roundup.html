@@ -1,10 +1,10 @@
-<aside class="site-panel home-roundup">
-    <div class="panel-heading">
+<aside class="card site-panel home-roundup">
+    <div class="card-header">
         <h2>Latest RoundUp</h2>
         <a href="https://roundup.stlgame.dev/">Past Issues</a>
     </div>
-    <div class="panel-content">
-        <div class="roundup-issue d-flex align-items-center">
+    <div class="card-body vstack">
+        <div class="roundup-issue hstack">
             {{ with resources.Get "images/stlgdru-logo.svg" }}
             <img src="{{ .RelPermalink }}" alt="" width="80" height="80">
             {{ end }}
@@ -17,7 +17,7 @@
         <div class="roundup-subscribe mt-auto">
             <p>Get St. Louis game dev news in your inbox once a month.</p>
             <details id="roundup-signup">
-                <summary class="site-button">Subscribe by email</summary>
+                <summary class="site-button d-flex">Subscribe by email</summary>
                 <form
                     action="https://dev.us3.list-manage.com/subscribe/post?u=4b257a41c7f509a1c26ef99f0&amp;id=c120d5d29b&amp;f_id=004d1de2f0"
                     method="post" id="mc-embedded-subscribe-form" name="mc-embedded-subscribe-form" class="validate"

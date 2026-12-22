@@ -7,11 +7,11 @@
 {{ end }}
 
 {{ define "main" }}
-<div class="archive-layout">
-    <div class="page-stack">
+<div class="page-layout d-grid align-items-start">
+    <div class="page-stack d-flex flex-column">
         {{ if eq .Kind "taxonomy" }}
-        <section class="site-panel">
-            <div class="panel-heading"><h2>All {{ .Title }}</h2><span>Posts</span></div>
+        <section class="card site-panel">
+            <div class="card-header"><h2>All {{ .Title }}</h2><span>Posts</span></div>
             <ul class="index-links list-unstyled">
                 {{ range .Pages.ByTitle }}
                 <li><a href="{{ .RelPermalink }}">{{ .Title }} <span>{{ len .Pages }}</span></a></li>
@@ -22,14 +22,14 @@
             {{ range .RegularPages.ByDate.Reverse }}
                 {{ partial "article-preview.html" . }}
             {{ else }}
-                <p class="site-panel panel-content">No posts yet.</p>
+                <p class="card site-panel card-body vstack">No posts yet.</p>
             {{ end }}
         {{ end }}
     </div>
 
-    <aside class="side-column">
-        <nav class="site-panel" aria-label="Browse posts">
-            <div class="panel-heading"><h2>Browse posts</h2></div>
+    <aside class="side-column d-lg-flex flex-column">
+        <nav class="card site-panel" aria-label="Browse posts">
+            <div class="card-header"><h2>Browse posts</h2></div>
             <ul class="index-links list-unstyled">
                 {{ range slice "news" "blog" "authors" "tags" }}
                     {{ with site.GetPage . }}

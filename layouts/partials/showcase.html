@@ -1,16 +1,16 @@
 {{ $project := . }}
 {{ with index hugo.Data.showcase $project }}
-<article class="project">
+<article class="project d-flex">
     {{ with resources.Get (printf "images/directory/%s.png" $project) }}
         {{ $image := .Fit "720x540 webp" }}
-        <img src="{{ $image.RelPermalink }}" width="{{ $image.Width }}" height="{{ $image.Height }}" alt="" loading="lazy">
+        <img class="h-auto object-fit-contain" src="{{ $image.RelPermalink }}" width="{{ $image.Width }}" height="{{ $image.Height }}" alt="" loading="lazy">
     {{ end }}
     <div>
         <h3>{{ .Name }}</h3>
         <p>{{ .Description }}</p>
-        <div class="project-links">
+        <div class="project-links hstack flex-wrap">
             {{ range .Links }}
-            <a href="{{ .URL }}" target="_blank" rel="noopener">
+            <a class="d-inline-flex align-items-center" href="{{ .URL }}" target="_blank" rel="noopener">
                 <i class="{{ .Icon }}" aria-hidden="true"></i> {{ .Tooltip }}
             </a>
             {{ end }}

@@ -1,10 +1,10 @@
 {{ $events := partialCached "upcoming-events.html" . }}
-<section class="site-panel home-event">
-    <div class="panel-heading">
+<section class="card site-panel home-event">
+    <div class="card-header">
         <h2>{{ if and $events (lt (time.AsTime (index $events 0).dateTime) now) }}Happening Now{{ else }}Next Event{{ end }}</h2>
         <a href="{{ relURL "events/index.html" }}">More Events</a>
     </div>
-    <div class="panel-content">
+    <div class="card-body vstack">
         {{ range first 1 $events }}
             {{ $url := .url | default (printf "%s#%s" (relURL "events/index.html") .id) }}
             <h3><a href="{{ $url }}">{{ .title }}</a></h3>

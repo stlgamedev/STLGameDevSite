@@ -1,7 +1,7 @@
 {{ define "title" }}Welcome to the St. Louis game developer community!{{ end }}
 
 {{ define "header" }}
-<div class="home-intro">
+<div class="home-intro d-grid">
     {{ $photos := slice
         (dict "file" "Social-05-08-25_04.png" "alt" "Developers at a St. Louis game dev social")
         (dict "file" "photo-7.jpg" "alt" "Audience at a community talk")
@@ -26,10 +26,10 @@
         </div>
     </div>
 
-    <div class="home-about">
+    <div class="home-about vstack justify-content-center">
         <p>We are a community-run organization dedicated to providing social, professional, and educational
             events, resources, and support for game developers in and around the St. Louis region.
-            <a href="{{ relURL "about/" }}">Learn more</a></p>
+            <a class="d-inline-block text-decoration-underline" href="{{ relURL "about/" }}">Learn more</a></p>
         <strong>Let’s make something great together!</strong>
         {{ partial "community-links.html" . }}
     </div>
@@ -37,8 +37,8 @@
 {{ end }}
 
 {{ define "main" }}
-<nav class="home-social" aria-label="Social media">
-    <div class="d-flex mx-auto">
+<nav class="home-social card site-panel" aria-label="Social media">
+    <div class="d-flex mx-auto w-100">
         <a href="https://www.meetup.com/st-louis-game-developers/" target="_blank" rel="noopener" aria-label="Meetup"><i class="fa-brands fa-meetup"></i></a>
         <a href="https://www.facebook.com/groups/stlgamedev" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
         <a href="https://x.com/stlgamedev" target="_blank" rel="noopener" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
@@ -48,7 +48,7 @@
     </div>
 </nav>
 
-<div class="home-grid">
+<div class="home-grid d-grid">
     {{ range first 1 (where site.RegularPages "Type" "news").ByDate.Reverse }}
         {{ partial "home-article.html" . }}
     {{ end }}

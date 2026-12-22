@@ -5,15 +5,15 @@
     {{ partial "ga.html" . }}
 </head>
 <body>
-    <a class="visually-hidden-focusable skip-link" href="#main">Skip to content</a>
-    <div id="core-container">
+    <a class="visually-hidden-focusable skip-link position-fixed bg-black" href="#main">Skip to content</a>
+    <div id="core-container" class="d-flex flex-column min-vh-100 mx-auto">
         <nav class="navbar navbar-expand-md sticky-top" id="top-nav" aria-label="Main">
             <a class="navbar-brand me-auto" href="{{ site.Home.RelPermalink }}">
                 {{ with resources.Get "images/stlgd-logo.svg" | fingerprint "sha256" }}
                 <img src="{{ .RelPermalink }}" class="top-nav-logo" alt="STLGameDev home">
                 {{ end }}
             </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+            <button class="navbar-toggler bg-black" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
                 aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
@@ -30,8 +30,8 @@
                 </div>
             </div>
         </nav>
-        <main id="main">
-            <header class="title-band" id="title">
+        <main id="main" class="flex-grow-1">
+            <header class="title-band text-center" id="title">
                 <h1>{{ block "title" . }}{{ .Title }}{{ end }}</h1>
                 {{ with .Params.subtitle }}<p>{{ . }}</p>{{ end }}
             </header>

@@ -1,9 +1,9 @@
 {{ $start := time.AsTime .dateTime }}
-<div class="event-detail">
+<div class="event-detail d-flex">
     <i class="fa-sharp-duotone fa-solid fa-calendar" aria-hidden="true"></i>
     <div>
         <strong>{{ $start.Format "Mon, January 2, 2006" }}</strong>
-        <small>
+        <small class="d-block">
             <time datetime="{{ .dateTime }}">{{ $start.Format "3:04 PM" }}</time>
             {{ with .endTime }}
                 {{ $end := time.AsTime . }}
@@ -18,7 +18,7 @@
     </div>
 </div>
 {{ with .location }}
-<div class="event-detail">
+<div class="event-detail d-flex">
     <i class="fa-sharp-duotone fa-solid fa-location-dot" aria-hidden="true"></i>
     {{ if hasPrefix . "http" }}
         <a href="{{ . }}">{{ (urls.Parse .).Host }}</a>
@@ -26,7 +26,7 @@
         {{ $address := split . ", " }}
         <div>
             <strong>{{ index $address 0 }}</strong>
-            <small>{{ delimit (after 1 $address) ", " }}</small>
+            <small class="d-block">{{ delimit (after 1 $address) ", " }}</small>
         </div>
     {{ end }}
 </div>
