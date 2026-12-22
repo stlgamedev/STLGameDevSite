@@ -1,7 +1,4 @@
 .home-intro {
-    background: rgba(8, 14, 54, .93);
-    border-bottom: 2px solid $site-border;
-    display: grid;
     grid-template-columns: 54% 1fr;
 }
 
@@ -39,24 +36,18 @@
 }
 
 .home-about {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
     gap: clamp(12px, 1.54vw, 20px);
     padding: clamp(20px, 2.75vw, 36px);
     font-size: clamp(15px, 1.77vw, 22px);
     line-height: 1.48;
     text-wrap: pretty;
 
-    p a { display: inline-block; text-decoration: underline; text-underline-offset: .17em; }
+    p a { text-underline-offset: .17em; }
     strong { font-size: 1.07em; line-height: 1.25; font-weight: 780; }
 }
 
 .home-social {
     margin-bottom: var(--gap);
-    background: $site-navy;
-    border: 1px solid $site-border;
-    border-radius: 7px;
     padding: clamp(4px, .6vw, 9px) var(--pad);
     div { max-width: 880px; }
     a {
@@ -69,37 +60,31 @@
 }
 
 .home-grid {
-    display: grid;
     grid-template-columns: minmax(0, 1.68fr) minmax(0, 1fr);
     grid-template-areas: "news event" "blog roundup";
     gap: var(--gap);
-}
 
-.home-news { grid-area: news; }
-.home-event { grid-area: event; }
-.home-blog { grid-area: blog; }
-.home-roundup { grid-area: roundup; }
+    .home-news { grid-area: news; }
+    .home-event { grid-area: event; }
+    .home-blog { grid-area: blog; }
+    .home-roundup { grid-area: roundup; }
 
-.home-grid {
-    .article-summary {
-        img {
-            float: right;
-            width: 32%;
-            margin: 4px 0 8px var(--inset);
-            aspect-ratio: 1.48;
-            object-fit: cover;
-            border-radius: 4px;
-        }
-        p + p { padding-top: .75em; }
+    .card-header {
+        font-size: clamp(12px, 1.32vw, 16px);
+        h2 { font-size: clamp(16px, 1.95vw, 26px); }
+    }
+
+    .summary-copy img {
+        float: right;
+        width: 32%;
+        margin: 4px 0 8px var(--inset);
+        aspect-ratio: 1.48;
+        border-radius: 4px;
     }
 
     .article-links {
-        display: flex;
-        flex-wrap: wrap;
         gap: 12px;
-        align-items: center;
         justify-content: space-between;
-        margin-top: auto;
         padding-top: .5em;
         a[rel~="sponsored"] { width: 59%; max-width: 300px; }
     }
@@ -113,7 +98,6 @@
         border-top: 1px solid $site-border;
         padding-top: .9em;
         p { color: $site-muted; font-size: .94em; padding-bottom: .75em; }
-        summary { display: flex; }
         summary::-webkit-details-marker { display: none; }
         form { padding-top: 1em; scroll-margin-top: 10rem; }
     }
@@ -144,12 +128,11 @@
     .home-grid {
         grid-template-columns: minmax(0, 1fr);
         grid-template-areas: "news" "event" "roundup" "blog";
-        h2 { font-size: 17px; }
     }
 }
 
 @media (max-width: 440px) {
-    .home-grid .article-summary img { float: none; width: 100%; margin: 0 0 1em; aspect-ratio: 2.4; }
+    .home-grid .summary-copy img { float: none; width: 100%; margin: 0 0 1em; aspect-ratio: 2.4; }
     .home-grid .article-links {
         justify-content: center;
         a, a[rel~="sponsored"] { width: 100%; }
@@ -159,9 +142,4 @@
 @media (max-width: 359px) {
     .home-about .community-links { grid-template-columns: 1fr; gap: 13px; }
     .home-about .community-links a { font-size: 17px; }
-}
-
-.home-grid .panel-heading {
-    font-size: clamp(12px, 1.32vw, 16px);
-    h2 { font-size: clamp(16px, 1.95vw, 26px); }
 }

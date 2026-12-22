@@ -1,14 +1,14 @@
 {{ define "main" }}
 {{ $post := in (slice "blog" "news") .Section }}
-<div class="reading-layout">
-    <article class="site-panel">
+<div class="page-layout d-grid align-items-start">
+    <article class="card site-panel">
         {{ if $post }}
-        <div class="panel-heading">
+        <div class="card-header">
             <a href="{{ .CurrentSection.RelPermalink }}">← {{ .CurrentSection.LinkTitle }}</a>
             {{ partial "article-meta.html" . }}
         </div>
         {{ if or .Params.authors .Params.tags }}
-        <div class="article-meta">
+        <div class="article-meta hstack flex-wrap justify-content-between">
             {{ partial "authors.html" . }}
             {{ partial "terms.html" . }}
         </div>
@@ -17,23 +17,23 @@
         {{ with .Params.images }}
             {{ with resources.Get (index . 0) }}
                 {{ $cover := .Fit "1500x900" }}
-                <img class="article-cover" src="{{ $cover.RelPermalink }}" alt="" width="{{ $cover.Width }}" height="{{ $cover.Height }}">
+                <img class="article-cover img-fluid w-auto" src="{{ $cover.RelPermalink }}" alt="" width="{{ $cover.Width }}" height="{{ $cover.Height }}">
             {{ end }}
         {{ end }}
         <div class="prose">{{ .Content }}</div>
         {{ if $post }}
-        <nav class="article-navigation" aria-label="More posts">
+        <nav class="article-navigation hstack flex-wrap justify-content-between" aria-label="More posts">
             {{ with .PrevInSection }}<a href="{{ .RelPermalink }}">← {{ .LinkTitle }}</a>{{ end }}
             {{ with .NextInSection }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }} →</a>{{ end }}
         </nav>
         {{ end }}
     </article>
-    <aside class="side-column">
+    <aside class="side-column d-lg-flex flex-column">
         {{ if .Fragments.Headings }}
             {{ partial "toc.html" (dict "heading" "On this page" "links" .TableOfContents) }}
         {{ else if $post }}
-            <section class="site-panel">
-                <div class="panel-heading"><h2>More from {{ .CurrentSection.LinkTitle }}</h2></div>
+            <section class="card site-panel">
+                <div class="card-header"><h2>More from {{ .CurrentSection.LinkTitle }}</h2></div>
                 <ul class="index-links list-unstyled">
                     {{ range first 3 (.CurrentSection.RegularPages.ByDate.Reverse | complement (slice .)) }}
                     <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>

@@ -1,10 +1,11 @@
-<section class="site-panel section-nav" aria-label="{{ .heading }}">
-    <div class="panel-heading">
+<section class="card site-panel section-nav" aria-label="{{ .heading }}">
+    <div class="card-header">
         <h2 class="d-none d-lg-block">{{ .heading }}</h2>
-        <button class="d-lg-none collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#section-links"
+        <button class="hstack d-lg-none justify-content-between w-100 p-0 border-0 bg-transparent text-white collapsed"
+            type="button" data-bs-toggle="collapse" data-bs-target="#section-links"
             aria-controls="section-links" aria-expanded="false">{{ .heading }}</button>
     </div>
-    <div class="collapse d-lg-block" id="section-links">
+    <div class="collapse d-lg-block overflow-y-auto" id="section-links">
         {{ with .studios }}
         <ul>
             {{ range . }}

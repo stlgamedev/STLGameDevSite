@@ -2,11 +2,11 @@
 
 {{ define "main" }}
 {{ $studios := sort hugo.Data.directory "Name" "asc" }}
-<div class="reading-layout">
-    <div class="page-stack">
+<div class="page-layout d-grid align-items-start">
+    <div class="page-stack d-flex flex-column">
         {{ range $studios }}
-        <section class="site-panel studio" id="{{ anchorize .Name }}">
-            <div class="panel-heading">
+        <section class="card site-panel studio" id="{{ anchorize .Name }}">
+            <div class="card-header">
                 <h2>
                     {{ if .Website }}
                         <a href="{{ .Website }}" target="_blank" rel="noopener">{{ .Name }} <i class="fa-sharp-duotone fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
@@ -21,7 +21,7 @@
                     {{ end }}
                 {{ end }}
             </div>
-            <div class="panel-content">
+            <div class="card-body vstack">
                 {{ with .Description }}<p>{{ . }}</p>{{ end }}
                 {{ range .Projects }}
                     {{ partial "showcase.html" . }}
@@ -30,7 +30,7 @@
         </section>
         {{ end }}
     </div>
-    <aside class="side-column">
+    <aside class="side-column d-lg-flex flex-column">
         {{ partial "toc.html" (dict "heading" "Developers" "studios" $studios) }}
         <a class="site-button" href="https://github.com/stlgamedev/STLGameDevSite#how-to-add-a-developer" target="_blank" rel="noopener">
             <i class="fa-brands fa-github" aria-hidden="true"></i> Add your projects

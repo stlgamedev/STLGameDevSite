@@ -1,4 +1,4 @@
-<footer class="site-footer">
-    <nav aria-label="Footer">{{ partial "menu.html" . }}</nav>
+<footer class="site-footer hstack flex-wrap justify-content-between py-3">
+    <nav class="d-flex flex-wrap justify-content-center" aria-label="Footer">{{ partial "menu.html" . }}</nav>
     <p>© 2024 - {{ now.Year }} STLGameDev {{ partial "stlgd-icon.html" (dict "size" "24") }}</p>
 </footer>
