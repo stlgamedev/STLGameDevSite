@@ -1,57 +1,15 @@
-{{ $next := false }}
-{{ range sort hugo.Data.events "dateTime" }}
-    {{ if ge (time.AsTime .dateTime) now }}
-        {{ $next = . }}
-        {{ break }}
-    {{ end }}
-{{ end }}
-
-<section class="home-panel home-event">
+{{ $events := partialCached "upcoming-events.html" . }}
+<section class="site-panel home-event">
     <div class="panel-heading">
-        <h2>Next Event</h2>
+        <h2>{{ if and $events (lt (time.AsTime (index $events 0).dateTime) now) }}Happening Now{{ else }}Next Event{{ end }}</h2>
         <a href="{{ relURL "events/index.html" }}">More Events</a>
     </div>
     <div class="panel-content">
-        {{ with $next }}
-            {{ $url := .eventUrl | default (relURL "events/index.html") }}
-            {{ with .meetupEventId }}
-                {{ $url = printf "https://www.meetup.com/st-louis-game-developers/events/%s/" . }}
-            {{ end }}
+        {{ range first 1 $events }}
+            {{ $url := .url | default (printf "%s#%s" (relURL "events/index.html") .id) }}
             <h3><a href="{{ $url }}">{{ .title }}</a></h3>
-            {{ $start := time.AsTime .dateTime }}
-            <div class="event-detail">
-                <i class="fa-sharp-duotone fa-solid fa-calendar" aria-hidden="true"></i>
-                <div>
-                    <strong>{{ $start.Format "Mon, January 2, 2006" }}</strong>
-                    <small>
-                        <time datetime="{{ .dateTime }}">{{ $start.Format "3:04 PM" }}</time>
-                        {{ with .endTime }}
-                            {{ $end := time.AsTime . }}
-                            – <time datetime="{{ . }}">
-                                {{ if ne ($start.Format "2006-01-02") ($end.Format "2006-01-02") }}
-                                    {{ $end.Format "Mon, Jan 2" }}
-                                {{ end }}
-                                {{ $end.Format "3:04 PM" }}
-                            </time>
-                        {{ end }}
-                    </small>
-                </div>
-            </div>
-            {{ with .location }}
-            <div class="event-detail">
-                <i class="fa-sharp-duotone fa-solid fa-location-dot" aria-hidden="true"></i>
-                {{ if hasPrefix . "http" }}
-                    <a href="{{ . }}">{{ (urls.Parse .).Host }}</a>
-                {{ else }}
-                    {{ $address := split . ", " }}
-                    <div>
-                        <strong>{{ index $address 0 }}</strong>
-                        <small>{{ delimit (after 1 $address) ", " }}</small>
-                    </div>
-                {{ end }}
-            </div>
-            {{ end }}
-            <a class="home-button mt-auto" href="{{ $url }}">
+            {{ partial "event-details.html" . }}
+            <a class="site-button mt-auto" href="{{ $url }}">
                 {{ if .meetupEventId }}Details &amp; RSVP{{ else }}Event Details{{ end }}
             </a>
         {{ else }}

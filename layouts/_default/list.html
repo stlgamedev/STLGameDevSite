@@ -1,34 +1,44 @@
-{{ define "header" -}}
-<div class="row text-center  simple-bar rounded m-4 p-3 border d-flex justify-content-evenly">
+{{ define "title" }}
+    {{ if eq .Kind "term" }}
+        {{ if eq .Data.Plural "authors" }}Posts by {{ .Title }}{{ else }}Posts tagged “{{ .Title }}”{{ end }}
+    {{ else }}
+        {{ .Title }}
+    {{ end }}
+{{ end }}
 
-  <h1 class="font-weight-light text-center">{{ .Title }}</h1>
-  {{ .Content }}
+{{ define "main" }}
+<div class="archive-layout">
+    <div class="page-stack">
+        {{ if eq .Kind "taxonomy" }}
+        <section class="site-panel">
+            <div class="panel-heading"><h2>All {{ .Title }}</h2><span>Posts</span></div>
+            <ul class="index-links list-unstyled">
+                {{ range .Pages.ByTitle }}
+                <li><a href="{{ .RelPermalink }}">{{ .Title }} <span>{{ len .Pages }}</span></a></li>
+                {{ end }}
+            </ul>
+        </section>
+        {{ else }}
+            {{ range .RegularPages.ByDate.Reverse }}
+                {{ partial "article-preview.html" . }}
+            {{ else }}
+                <p class="site-panel panel-content">No posts yet.</p>
+            {{ end }}
+        {{ end }}
+    </div>
 
+    <aside class="side-column">
+        <nav class="site-panel" aria-label="Browse posts">
+            <div class="panel-heading"><h2>Browse posts</h2></div>
+            <ul class="index-links list-unstyled">
+                {{ range slice "news" "blog" "authors" "tags" }}
+                    {{ with site.GetPage . }}
+                    <li><a href="{{ .RelPermalink }}" {{ if eq $ . }}aria-current="page"{{ end }}>{{ .LinkTitle }} <span>{{ len .Pages }}</span></a></li>
+                    {{ end }}
+                {{ end }}
+            </ul>
+        </nav>
+        {{ partial "community-links.html" . }}
+    </aside>
 </div>
-{{- end }}
-
-{{ define "main" -}}
-
-{{ range .Pages -}}
-
-<article class="card mb-4">
-  <div class="card-header">
-
-    {{ partial "article-meta.html" . }}
-
-  </div>
-
-  <div class="card-body">
-    {{ .Summary }}
-  </div>
-  {{ if .Truncated }}
-  <div class="card-footer text-end ">
-    <a class=" btn btn-primary rounded" href="{{ .RelPermalink }}">Read More</a>
-  </div>
-
-  {{ end }}
-
-</article>
-{{- end }}
-
-{{- end }}
+{{ end }}

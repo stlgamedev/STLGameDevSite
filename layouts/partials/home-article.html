@@ -1,23 +1,13 @@
 {{ $news := eq .Type "news" }}
 {{ $banner := "images/ads/gdc27-300x50.gif" }}
-<article class="home-panel home-{{ .Type }}">
+<article class="site-panel home-{{ .Type }}">
     <div class="panel-heading">
         <h2>{{ if $news }}Latest News{{ else }}Latest Blog Post{{ end }}</h2>
-        <time datetime="{{ .Date.Format "2006-01-02" }}">
-            <i class="fa-sharp-duotone fa-solid fa-calendar" aria-hidden="true"></i>
-            {{ .Date.Format "Jan 2, 2006" }}
-        </time>
+        {{ partial "article-meta.html" . }}
     </div>
     <div class="panel-content">
         <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-        {{ with $authors := .GetTerms "authors" }}
-        <small>By
-            {{ range $i, $author := $authors -}}
-                {{ if $i }}{{ if eq $i (sub (len $authors) 1) }} and {{ else }}, {{ end }}{{ end -}}
-                <a href="{{ $author.RelPermalink }}">{{ $author.LinkTitle }}</a>
-            {{- end }}
-        </small>
-        {{ end }}
+        {{ partial "authors.html" . }}
         <div class="article-summary">
             {{ with .Params.images }}
                 {{ $src := index . 0 }}
@@ -28,14 +18,10 @@
                     {{ end }}
                 {{ end }}
             {{ end }}
-            {{ with .Params.homeSummary }}
-                {{ $.RenderString (dict "display" "block") . }}
-            {{ else }}
-                <p>{{ index (split .Plain "\n") 0 | htmlUnescape | truncate 350 }}</p>
-            {{ end }}
+            {{ partial "article-summary.html" . }}
         </div>
         <div class="article-links">
-            <a class="home-button" href="{{ .RelPermalink }}" aria-label="Read more about {{ .Title }}">Read More</a>
+            <a class="site-button" href="{{ .RelPermalink }}" aria-label="Read more about {{ .Title }}">Read More</a>
             {{ if and $news (lt now (time "2027-03-05")) }}
                 {{ with resources.Get $banner }}
                 <a href="https://gdconf.com/" target="_blank" rel="noopener sponsored">

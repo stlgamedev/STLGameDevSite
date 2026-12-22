@@ -1,20 +1,14 @@
+{{ define "title" }}Page Not Found{{ end }}
+
 {{ define "main" }}
-
-<article class="card my-3">
-
-  <div class="card-header">
-    <h1 class="card-title">Page Not Found</h1>
-  </div>
-
-  <div class="card-body text-center py-5">
-    {{ with resources.Get "images/404-monsters.png" }}
-    <img src="{{ .RelPermalink }}" width="{{ mul .Width 3 }}" height="{{ mul .Height 3 }}" class="img-fluid mb-4"
-      style="image-rendering: pixelated;" alt="Three pixel-art monsters" />
-    {{ end }}
-    <p class="fs-5">Sorry, but our princess is in another castle!</p>
-    <a class="btn btn-primary rounded" href="{{ site.Home.RelPermalink }}">Back to the Home Page</a>
-  </div>
-
-</article>
-
+<section class="site-panel text-center">
+    <div class="panel-content align-items-center py-5">
+        {{ with resources.Get "images/404-monsters.png" }}
+        <img src="{{ .RelPermalink }}" width="{{ mul .Width 3 }}" height="{{ mul .Height 3 }}"
+            class="img-fluid pixel-art" alt="Three pixel-art monsters">
+        {{ end }}
+        <p>Sorry, but our princess is in another castle!</p>
+        <a class="site-button" href="{{ site.Home.RelPermalink }}">Back to the Home Page</a>
+    </div>
+</section>
 {{ end }}

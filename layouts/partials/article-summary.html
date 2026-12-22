@@ -1,0 +1,14 @@
+{{ with .Params.homeSummary }}
+    {{ $.RenderString (dict "display" "block") . }}
+{{ else }}
+    {{/* Older announcements open with headings and registration lists. */}}
+    {{ $excerpt := .Plain | htmlUnescape }}
+    {{ range findRE "(?s)<p>.*?</p>" .Content }}
+        {{ $paragraph := . | plainify | htmlUnescape }}
+        {{ if gt (len $paragraph) 80 }}
+            {{ $excerpt = $paragraph }}
+            {{ break }}
+        {{ end }}
+    {{ end }}
+    <p>{{ $excerpt | truncate 350 }}</p>
+{{ end }}
