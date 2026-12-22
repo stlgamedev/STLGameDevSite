@@ -8,7 +8,11 @@ The site is driven by [Hugo](https://gohugo.io/) with [Bootstrap](https://getboo
 
 ## Building Locally
 
-You'll need [Hugo Extended](https://gohugo.io/installation/) (see `.hugo-version` for the version), [Node.js](https://nodejs.org/), and [Dart Sass](https://sass-lang.com/install/) (the standalone `sass` executable, *not* the `sass` npm package) on your PATH. Then run `npm install` and `npm run dev`.
+Install [Hugo Extended](https://gohugo.io/installation/) at the version in `.hugo-version` and put the standalone [Dart Sass](https://sass-lang.com/install/) executable on your PATH.
+
+Use [Node.js](https://nodejs.org/) 24.15 or newer in the 24.x series to match the dev container and GitHub Actions. Volta selects the pinned version automatically. See `engines.node` in `package.json` for all supported versions.
+
+Run `npm install` and then `npm run dev`.
 
 ## Deployment
 

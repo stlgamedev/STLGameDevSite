@@ -4,7 +4,7 @@
   "description": "New website for the STLGameDev Community",
   "main": "index.html",
   "engines": {
-    "node": ">=20.0.0",
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0",
     "hugo": ">=0.169.0"
   },
   "scripts": {
