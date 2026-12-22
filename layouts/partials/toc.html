@@ -1,6 +1,19 @@
-<div class="toc sticky-top justify-items-center border-start px-3 mb-3 mb-lg-0">
-    <h3 class="pt-0">Contents</h3>
-    {{ .TableOfContents }}
-    <div class="text-small d-none d-lg-block"><a href="#title" class="icon-link">Back to top <i
-                class="i fa-sharp-duotone fa-solid fa-square-up"></i></a></div>
-</div>
+<section class="site-panel section-nav" aria-label="{{ .heading }}">
+    <div class="panel-heading">
+        <h2 class="d-none d-lg-block">{{ .heading }}</h2>
+        <button class="d-lg-none collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#section-links"
+            aria-controls="section-links" aria-expanded="false">{{ .heading }}</button>
+    </div>
+    <div class="collapse d-lg-block" id="section-links">
+        {{ with .studios }}
+        <ul>
+            {{ range . }}
+            <li><a href="#{{ anchorize .Name }}">{{ .Name }}</a></li>
+            {{ end }}
+        </ul>
+        {{ else }}
+            {{ .links }}
+        {{ end }}
+        <a class="back-to-top" href="#title">Back to top ↑</a>
+    </div>
+</section>

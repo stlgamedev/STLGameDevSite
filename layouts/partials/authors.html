@@ -1,10 +1,8 @@
-
-{{- $page := .page -}}
-{{- $taxonomy := .taxonomy -}}
-{{- with $page.GetTerms $taxonomy -}}
-{{- $len := len . -}}
-<p><i class="i fa-sharp-duotone fa-solid fa-user-pen me-1"></i> {{ range $index, $element := . -}} <a
-        href="{{ $element.RelPermalink }}">{{ $element.LinkTitle }}</a>{{- if ne (add $index 1) $len -}}, {{ end -}} {{-
-    end -}}
-</p>
-{{- end -}}
+{{ with $authors := .GetTerms "authors" }}
+<small class="byline">By
+    {{ range $i, $author := $authors -}}
+        {{ if $i }}{{ if eq $i (sub (len $authors) 1) }} and {{ else }}, {{ end }}{{ end -}}
+        <a rel="author" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+    {{- end }}
+</small>
+{{ end }}

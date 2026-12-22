@@ -1,0 +1,23 @@
+<article class="site-panel">
+    <div class="panel-heading">
+        <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+        {{ partial "article-meta.html" . }}
+    </div>
+    <div class="panel-content">
+        {{ with .Params.subtitle }}<strong>{{ . }}</strong>{{ end }}
+        {{ partial "authors.html" . }}
+        <div class="preview-copy">
+            {{ with .Params.images }}
+                {{ with resources.Get (index . 0) }}
+                    {{ $image := .Fit "640x480" }}
+                    <img src="{{ $image.RelPermalink }}" alt="" width="{{ $image.Width }}" height="{{ $image.Height }}" loading="lazy">
+                {{ end }}
+            {{ end }}
+            {{ partial "article-summary.html" . }}
+        </div>
+        <div class="preview-links">
+            <a class="site-button" href="{{ .RelPermalink }}" aria-label="Read more about {{ .Title }}">Read More</a>
+            {{ partial "terms.html" . }}
+        </div>
+    </div>
+</article>

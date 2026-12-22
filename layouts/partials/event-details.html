@@ -1,0 +1,33 @@
+{{ $start := time.AsTime .dateTime }}
+<div class="event-detail">
+    <i class="fa-sharp-duotone fa-solid fa-calendar" aria-hidden="true"></i>
+    <div>
+        <strong>{{ $start.Format "Mon, January 2, 2006" }}</strong>
+        <small>
+            <time datetime="{{ .dateTime }}">{{ $start.Format "3:04 PM" }}</time>
+            {{ with .endTime }}
+                {{ $end := time.AsTime . }}
+                – <time datetime="{{ . }}">
+                    {{ if ne ($start.Format "2006-01-02") ($end.Format "2006-01-02") }}
+                        {{ $end.Format "Mon, Jan 2" }}
+                    {{ end }}
+                    {{ $end.Format "3:04 PM" }}
+                </time>
+            {{ end }}
+        </small>
+    </div>
+</div>
+{{ with .location }}
+<div class="event-detail">
+    <i class="fa-sharp-duotone fa-solid fa-location-dot" aria-hidden="true"></i>
+    {{ if hasPrefix . "http" }}
+        <a href="{{ . }}">{{ (urls.Parse .).Host }}</a>
+    {{ else }}
+        {{ $address := split . ", " }}
+        <div>
+            <strong>{{ index $address 0 }}</strong>
+            <small>{{ delimit (after 1 $address) ", " }}</small>
+        </div>
+    {{ end }}
+</div>
+{{ end }}
