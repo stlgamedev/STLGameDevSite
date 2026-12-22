@@ -22,13 +22,13 @@ body {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: .61em 1.1em;
+    padding: .61em 1.19em;
     background: $site-orange;
     border: 1px solid #f8a744;
     border-radius: 5px;
     color: #100c06;
     font-size: clamp(14px, 1.46vw, 18px);
-    font-weight: 800;
+    font-weight: $btn-font-weight;
     line-height: 1.25;
     text-align: center;
 
@@ -49,9 +49,7 @@ body {
         border-color: #ffffff42;
         color: $site-navy;
         font-size: clamp(14px, 1.68vw, 21px);
-        font-weight: 850;
         line-height: 1.18;
-        letter-spacing: -.018em;
         box-shadow: 0 4px #9e652d;
         svg { font-size: 1.22em; }
         &:active { transform: translateY(2px); }
