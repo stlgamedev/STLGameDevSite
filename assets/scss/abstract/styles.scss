@@ -188,22 +188,7 @@ header {
     max-width: 600px;
 }
 
-#home-header {
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: center center;
-    border-top: 0.25rem solid $color-blue;
-    border-bottom: 0.25rem solid $color-blue;
-    padding-top: 16rem;
-}
-
-#home-card {
-    background-color: rgba($color-blue, 0.5);
-    border-radius: 2rem;
-    // padding: 4rem;
-    backdrop-filter: brightness(30%) blur(2px);
-}
-
+@import "home";
 
 .card {
     backdrop-filter: brightness(80%) grayscale(100%) saturate(50%);
