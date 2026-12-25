@@ -1,22 +1,7 @@
-{{- $page := .page }}
-{{- $menuID := .menuID }}
-
-{{- with index site.Menus $menuID }}
-{{- partial "inline/menu/walk.html" (dict "page" $page "menuEntries" .) }}
-{{- end }}
-
-{{- define "partials/inline/menu/walk.html" }}
-{{- $page := .page }}
-{{- range .menuEntries }}
-
-{{- $name := .Name }}
-{{- with .Identifier }}
-{{- with T . }}
-{{- $name = . }}
-{{- end }}
-{{- end }}
-<span class="nav-item {{ if .Params.disabled }}d-none "data-bs-toggle="tooltip" data-bs-title="Coming Soon!" data-bs-placement="bottom{{ end }}" >
-    <a href="{{ partial "menu-link.html" . }}" class="nav-link rounded px-2 py-1 {{ if .Params.disabled -}} disabled" {{ else }}{{ if $page.IsMenuCurrent .Menu . }}active" aria-current="page{{ else if $page.HasMenuCurrent .Menu . }} ancestor" aria-current="true{{ end }}" {{ end }}>{{ $name }}</a>
-</span>
-{{- end }}
-{{- end }}
+{{ range site.Menus.main }}
+    {{ if not .Params.disabled }}
+        <a class="nav-link" href="{{ partial "menu-link.html" . }}"
+            {{ if $.IsMenuCurrent .Menu . }}aria-current="page"
+            {{ else if $.HasMenuCurrent .Menu . }}aria-current="true"{{ end }}>{{ .Name }}</a>
+    {{ end }}
+{{ end }}

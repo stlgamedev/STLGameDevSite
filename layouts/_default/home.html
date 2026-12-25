@@ -1,183 +1,65 @@
-{{ define "header" }}
+{{ define "title" }}Welcome to the St. Louis game developer community!{{ end }}
 
-<div class="m-0 row p-0">
-    <div class="col-12 col-header text-center simple-bar p-4 ">
-        <h1>Welcome to the St. Louis game developer community!</h1>
-    </div>
-    <div class="col-12 text-center " id="home-header" style="padding-top: 30vh;">
-        <div class="mb-2 mx-4 p-3 " style="backdrop-filter: brightness(30%) blur(5px);">
-            <p class=" text-white lead ">We are a community run organization dedicated
-                to providing social, professional, and educational
-                events,
-                resources, and support for game developers in and around the St. Louis region.
-            </p>
-            <p class=" fw-bold fs-4">Let's make something great together!</p>
-            <a class="text-center btn btn-lg btn-primary rounded " href="about">Learn more</a>
+{{ define "header" }}
+<div class="home-intro d-grid">
+    {{ $photos := slice
+        (dict "file" "Social-05-08-25_04.png" "alt" "Developers at a St. Louis game dev social")
+        (dict "file" "photo-7.jpg" "alt" "Audience at a community talk")
+        (dict "file" "photo-3.jpg" "alt" "Playing a game at a local demo")
+    }}
+    <div id="community-photos" class="carousel slide" role="region" aria-label="Community photos">
+        <div class="carousel-inner position-absolute h-100">
+            {{ range $i, $photo := $photos }}
+            {{ $image := (resources.Get (printf "images/photos/%s" $photo.file)).Fit "1280x960 webp" }}
+            <div class="carousel-item h-100{{ if not $i }} active{{ end }}">
+                <img src="{{ $image.RelPermalink }}" width="{{ $image.Width }}" height="{{ $image.Height }}"
+                    class="w-100 h-100 object-fit-cover" alt="{{ $photo.alt }}"
+                    {{ if not $i }}fetchpriority="high"{{ else }}loading="lazy"{{ end }}>
+            </div>
+            {{ end }}
+        </div>
+        <div class="carousel-indicators">
+            {{ range $i, $photo := $photos }}
+            <button type="button" data-bs-target="#community-photos" data-bs-slide-to="{{ $i }}"
+                {{ if not $i }}class="active" aria-current="true"{{ end }} aria-label="Show photo {{ add $i 1 }}"></button>
+            {{ end }}
         </div>
     </div>
-</div>
 
-<script>
-    const imageURLs = [{{ range resources.Match "images/photos/*.*" }}"{{ .RelPermalink }}", {{ end }}];
-
-    $(document).ready(function () {
-        const header = document.getElementById('home-header');
-        if (!header || imageURLs.length === 0) return;
-
-        const first = Math.floor(Math.random() * imageURLs.length);
-
-        // A host or cache can return an empty image even with HTTP 200.
-        // Only apply a background after the browser has loaded it.
-        function tryPhoto(attempt) {
-            if (attempt >= imageURLs.length) return;
-            const url = imageURLs[(first + attempt) % imageURLs.length];
-            const photo = new Image();
-            photo.onload = () => { header.style.backgroundImage = 'url("' + url + '")'; };
-            photo.onerror = () => tryPhoto(attempt + 1);
-            photo.src = url;
-        }
-
-        tryPhoto(0);
-    });
-</script>
-{{ end }}
-
-{{ define "middle" }}
-<div class="simple-bar rounded my-4 p-3 border d-flex justify-content-evenly ">
-
-    <a href="https://www.meetup.com/st-louis-game-developers/" target="_blank"><i
-            class="i fa-2x fa-brands fa-meetup"></i></a>
-    <a href="https://discord.com/invite/mTMKpre/" target="_blank"><i class="i fa-2x fa-brands fa-discord"></i></a>
-    <a href="https://www.facebook.com/groups/stlgamedev" target="_blank"><i
-            class="i fa-2x fa-brands fa-facebook"></i></a>
-    <a href="https://x.com/stlgamedev" target="_blank"><i class="i fa-2x  fa-brands fa-x-twitter"></i></a>
-    <a href="https://bsky.app/profile/stlgame.dev" target="_blank"><i class="i fa-2x  fa-brands fa-bluesky"></i></a>
-    <a href="https://www.instagram.com/stlgamedev" target="_blank"><i class="i fa-2x  fa-brands fa-instagram"></i></a>
-    <a href="https://www.youtube.com/@stlgame-dev" target="_blank"><i
-            class="i fa-2x  fa-brands fa-youtube"></i></a>
-
+    <div class="home-about vstack justify-content-center">
+        <p>We are a community-run organization dedicated to providing social, professional, and educational
+            events, resources, and support for game developers in and around the St. Louis region.
+            <a class="d-inline-block text-decoration-underline" href="{{ relURL "about/" }}">Learn more</a></p>
+        <strong>Let’s make something great together!</strong>
+        {{ partial "community-links.html" . }}
+        <nav class="home-social d-flex flex-wrap justify-content-around w-100" aria-label="Social media">
+            {{ $socials := slice
+                (dict "name" "Meetup" "icon" "meetup" "url" "https://www.meetup.com/st-louis-game-developers/")
+                (dict "name" "Facebook" "icon" "facebook" "url" "https://www.facebook.com/groups/stlgamedev")
+                (dict "name" "X" "icon" "x-twitter" "url" "https://x.com/stlgamedev")
+                (dict "name" "Bluesky" "icon" "bluesky" "url" "https://bsky.app/profile/stlgame.dev")
+                (dict "name" "Instagram" "icon" "instagram" "url" "https://www.instagram.com/stlgamedev")
+                (dict "name" "YouTube" "icon" "youtube" "url" "https://www.youtube.com/@stlgame-dev")
+            }}
+            {{ range $socials }}
+            <a href="{{ .url }}" target="_blank" rel="noopener" aria-label="{{ .name }}" title="{{ .name }}">
+                <i class="fa-brands fa-{{ .icon }}" aria-hidden="true"></i>
+            </a>
+            {{ end }}
+        </nav>
+    </div>
 </div>
 {{ end }}
 
 {{ define "main" }}
-<section class="row gx-3 mt-3">
-    <div class="col-12 col-xl-8 mb-3  vstack gap-3">
-
-        {{ with (index (where site.RegularPages "Type" "news").ByDate.Reverse 0) }}
-        <article class="card ">
-
-            <div class="card-header">
-
-                <h4 class="card-title">Latest News Article</h4>
-                <hr />
-
-                {{ partial "article-meta.html" . }}
-
-            </div>
-            
-            <div class="card-body ">
-            
-                {{ if .Params.images }}
-                {{- with index .Params.images 0 }}
-                {{ $image := resources.Get . }}
-                {{ $image = $image.Resize "200x" }}
-                <div>
-                    <img src="{{ $image.RelPermalink }}" alt="Article Image" style="float:right;" class=" m-2">
-                </div>
-                {{ end }}
-                {{ end }}
-
-                {{ .Summary }}
-            </div>
-            {{ if .Truncated }}
-            <div class="card-footer text-end ">
-                <a class=" btn btn-primary rounded" href="{{ .RelPermalink }}">Read More</a>
-            </div>
-            {{ end }}
-
-        </article>
-        {{ end }}
-        {{/* <i class="i corner-icon ci-bottom-left fa-sharp-duotone fa-solid fa-alien-8bit fa-6x "></i> */}}
-
-        {{ with (index (where site.RegularPages "Type" "blog").ByDate.Reverse 0) }}
-
-        <article class="card">
-            <div class="card-header">
-                <h4 class="card-title">Latest Blog Post</h4>
-                <hr />
-                {{ partial "article-meta.html" . }}
-            </div>
-            <div class="card-body">
-
-                {{ if .Params.images }}
-                {{- with index .Params.images 0 }}
-                {{ $image := resources.Get . }}
-                {{ $image = $image.Resize "200x" }}
-                <div>
-                    <img src="{{ $image.RelPermalink }}" alt="Blog Post Image" style="float:right;" class=" m-2">
-                </div>
-                {{ end }}
-                {{ end }}
-
-
-                {{ .Summary }}
-            </div>
-            {{ if .Truncated }}
-            <div class="card-footer text-end ">
-                <a class=" btn btn-primary rounded" href="{{ .RelPermalink }}">Read More</a>
-            </div>
-            {{ end }}
-        </article>
-
-        {{ end }}
-    </div>
-
-    <div class="col-4 vstack gap-3">
-        <div class="d-flex flex-row flex-wrap gap-3">
-
-            <div class="card flex-fill">
-                <div class="card-header">
-                    <h4 class="card-title">Next Event</h4>
-                </div>
-                <div class="card-body">
-                    {{ partial "next-event.html" . }}
-                </div>
-                <div class="card-footer justify-content-end d-flex"><a class="btn btn-primary btn-sm rounded "
-                        href="{{ "events/index.html" | relURL }}">More
-                        Events</a>
-                </div>
-            </div>
-
-            <div class="card flex-fill ">
-                <div class="card-body text-center d-flex h-100 flex-column justify-content-center ">
-
-                    <p class="card-title h4">Connect with our Community!</p>
-
-                    <p class="card-text">Join the conversation over on our Discord!</p>
-
-                    <a class="btn btn-primary rounded fs-3" href="https://discord.com/invite/mTMKpre/"><i
-                            class="fa-brands fa-discord pe-1"></i>
-                        Join</a>
-
-                </div>
-            </div>
-
-            {{/* GDC 2027 runs through March 4; the banner drops out on the first build after that. */}}
-            {{ if lt now (time "2027-03-05") }}
-            <div class="card flex-fill">
-                <div class="card-body text-center">
-                    <a href="https://gdconf.com/" target="_blank" rel="noopener sponsored">
-                        <img {{ with resources.Get "images/ads/gdc27-300x50.gif" }}src="{{ .RelPermalink }}" {{ end }}
-                            width="300" height="50" class="img-fluid"
-                            alt="GDC Festival of Gaming, March 1-4, 2027, San Francisco" />
-                    </a>
-                </div>
-            </div>
-            {{ end }}
-
-            {{ partial "latest-roundup.html" . }}
-
-        </div>
-    </div>
-</section>
+<div class="home-grid d-grid">
+    {{ range first 1 (where site.RegularPages "Type" "news").ByDate.Reverse }}
+        {{ partial "home-article.html" . }}
+    {{ end }}
+    {{ partial "next-event.html" . }}
+    {{ partial "latest-roundup.html" . }}
+    {{ range first 1 (where site.RegularPages "Type" "blog").ByDate.Reverse }}
+        {{ partial "home-article.html" . }}
+    {{ end }}
+</div>
 {{ end }}

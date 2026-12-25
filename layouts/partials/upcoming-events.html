@@ -1,0 +1,12 @@
+{{- $events := slice -}}
+{{- range sort hugo.Data.events "dateTime" -}}
+    {{- if gt (time.AsTime (default .dateTime .endTime)) now -}}
+        {{- $url := .eventUrl -}}
+        {{- with .meetupEventId -}}
+            {{- $url = printf "https://www.meetup.com/st-louis-game-developers/events/%s/" . -}}
+        {{- end -}}
+        {{- $id := printf "%s-%s" (time.Format "2006-01-02-1504" .dateTime) (anchorize .title) -}}
+        {{- $events = $events | append (merge . (dict "url" $url "id" $id)) -}}
+    {{- end -}}
+{{- end -}}
+{{- return $events -}}

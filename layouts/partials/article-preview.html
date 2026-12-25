@@ -1,0 +1,23 @@
+<article class="card site-panel">
+    <div class="card-header">
+        <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+        {{ partial "article-meta.html" . }}
+    </div>
+    <div class="card-body vstack">
+        {{ with .Params.subtitle }}<strong>{{ . }}</strong>{{ end }}
+        {{ partial "authors.html" . }}
+        <div class="summary-copy">
+            {{ with .Params.images }}
+                {{ with resources.Get (index . 0) }}
+                    {{ $image := .Fit "640x480" }}
+                    <img class="img-fluid" src="{{ $image.RelPermalink }}" alt="" width="{{ $image.Width }}" height="{{ $image.Height }}" loading="lazy">
+                {{ end }}
+            {{ end }}
+            {{ partial "article-summary.html" . }}
+        </div>
+        <div class="preview-links d-flex flex-wrap justify-content-between">
+            <a class="site-button" href="{{ .RelPermalink }}" aria-label="Read more about {{ .Title }}">Read More</a>
+            {{ partial "terms.html" . }}
+        </div>
+    </div>
+</article>

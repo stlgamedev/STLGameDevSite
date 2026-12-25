@@ -1,0 +1,35 @@
+{{ $news := eq .Type "news" }}
+{{ $banner := "images/ads/gdc27-300x50.gif" }}
+<article class="card site-panel home-{{ .Type }}">
+    <div class="card-header">
+        <h2>{{ if $news }}Latest News{{ else }}Latest Blog Post{{ end }}</h2>
+        {{ partial "article-meta.html" . }}
+    </div>
+    <div class="card-body vstack">
+        <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+        {{ partial "authors.html" . }}
+        <div class="summary-copy">
+            {{ with .Params.images }}
+                {{ $src := index . 0 }}
+                {{ if ne $src $banner }}
+                    {{ with resources.Get $src }}
+                        {{ $thumb := .Fit "480x360" }}
+                        <img class="object-fit-cover" src="{{ $thumb.RelPermalink }}" alt="" loading="lazy">
+                    {{ end }}
+                {{ end }}
+            {{ end }}
+            {{ partial "article-summary.html" . }}
+        </div>
+        <div class="article-links hstack flex-wrap mt-auto">
+            <a class="site-button" href="{{ .RelPermalink }}" aria-label="Read more about {{ .Title }}">Read More</a>
+            {{ if and $news (lt now (time "2027-03-05")) }}
+                {{ with resources.Get $banner }}
+                <a href="https://gdconf.com/" target="_blank" rel="noopener sponsored">
+                    <img src="{{ .RelPermalink }}" width="300" height="50" class="img-fluid rounded"
+                        alt="GDC Festival of Gaming, March 1–4, 2027, San Francisco">
+                </a>
+                {{ end }}
+            {{ end }}
+        </div>
+    </div>
+</article>

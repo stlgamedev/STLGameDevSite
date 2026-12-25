@@ -3,6 +3,12 @@ $color-orange:  #E48723;
 $color-purple:  #D131D3;
 $color-blue:    #142ca7;
 
+$site-navy: #0b103a;
+$site-border: #263fae;
+$site-pink: #e456df;
+$site-orange: #e99026;
+$site-muted: #d0d6f5;
+
 $body-secondary-color-dark: $color-purple;
 $body-secondary-bg-dark: $color-blue;
 
@@ -28,23 +34,26 @@ $border-color: $color-blue;
 
 $border-color-translucent: rgba($color-purple, .175);
 
-$card-border-width: $border-width;
-$card-border-color: $border-color;
-$card-border-radius: $border-radius;
-$card-cap-padding-y: 1rem;
-$card-cap-padding-x: 2rem;
-$card-bg: rgba($color-blue, .2);
-$card-cap-bg: rgba($color-blue, .2);
+$card-border-width: 1px;
+$card-border-color: $site-border;
+$card-border-radius: 7px;
+$card-inner-border-radius: 0;
+$card-cap-padding-y: clamp(10px, 1.18vw, 18px);
+$card-cap-padding-x: var(--inset);
+$card-bg: $site-navy;
+$card-cap-bg: #142373;
+$card-spacer-x: var(--inset);
+$card-spacer-y: var(--inset);
 
 $dropdown-border-width: $border-width;
 $dropdown-border-color: $border-color;
 $dropdown-border-radius: $border-radius;
-$dropdown-bg: black ;
+$dropdown-bg: black;
 $dropdown-padding-x: 1rem;
-$dropdown-padding-y: 0;
 $dropdown-min-width: 12vw;
 
-
+$navbar-padding-x: var(--pad);
+$navbar-toggler-font-size: 1rem;
 
 $font-size-base: 1.2rem;
 $input-btn-font-size: 1.25rem;
@@ -64,4 +73,3 @@ $font-weight-bold:            600;
 $font-weight-bolder:          800;
 
 $font-weight-base:            $font-weight-normal;
-
