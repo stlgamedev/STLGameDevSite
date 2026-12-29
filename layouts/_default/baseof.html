@@ -1,67 +1,46 @@
 <!DOCTYPE html>
 <html lang="en" data-bs-theme="dark" itemscope itemtype="http://schema.org/WebPage">
-
 <head>
-    {{ block "head" . }}
     {{ partial "head.html" . }}
-    {{ end }}
+    {{ partial "ga.html" . }}
 </head>
-{{ partial "ga.html" . }}
-
 <body>
-    <div id="core-container" class="container d-flex flex-column p-0  ">
-        <div id="inner-block" class=" d-flex flex-column flex-grow-1">
-
-            <div class="nav-scroller sticky-top" id="top-nav">
-                <nav class="navbar navbar-expand-lg container-fluid px-4 py-2 d-flex flex-row g-3 align-items-end">
-
-                    <a class="navbar-brand me-auto flex-grow-1 flex-sm-grow-0 " href="{{ .Site.Home.RelPermalink }}">
-                        {{ with resources.Get "images/stlgd-logo.svg" | fingerprint "sha256" }}
-                        <img src="{{ .RelPermalink }}" class="top-nav-logo" alt="STLGameDev Logo" id="title-logo" />
-                        {{ end }}
-                    </a>
-
-                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-                        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                        <span class="navbar-toggler-icon"></span>
+    <a class="visually-hidden-focusable skip-link position-fixed bg-black" href="#main">Skip to content</a>
+    <div id="core-container" class="d-flex flex-column min-vh-100 mx-auto">
+        <nav class="navbar navbar-expand-md sticky-top" id="top-nav" aria-label="Main">
+            <a class="navbar-brand me-auto" href="{{ site.Home.RelPermalink }}">
+                {{ with resources.Get "images/stlgd-logo.svg" | fingerprint "sha256" }}
+                <img src="{{ .RelPermalink }}" class="top-nav-logo" alt="STLGameDev home">
+                {{ end }}
+            </a>
+            <button class="navbar-toggler bg-black" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse flex-grow-0" id="navbarNav">
+                {{ partial "menu.html" . }}
+                <div class="dropdown">
+                    <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Other Sites
                     </button>
-
-                    <div class="collapse navbar-collapse nav-fill ms-auto gap-3 flex-grow-0" id="navbarNav">
-
-                        {{ partial "menu.html" (dict "menuID" "main" "page" .) }}
-
-                        <span class="nav-item dropdown">
-                            <a class="nav-link rounded px-2 py-1 dropdown-toggle" href="#" role="button"
-                                data-bs-toggle="dropdown" id="other-sites">Other Sites</a>
-                            <div class="dropdown-menu dropdown-menu-lg-end">
-                                <span class="nav-item"><a class="rounded px-2 py-1 nav-link"
-                                        href="https://roundup.stlgame.dev" target="_blank">STLGameDev
-                                        Roundups</a></span>
-                                <span class="nav-item"><a class="rounded px-2 py-1 nav-link"
-                                        href="https://www.stlgamejam.com/" target="_blank">STL Gamejam</a></span>
-                            </div>
-
-                        </span>
+                    <div class="dropdown-menu dropdown-menu-md-end">
+                        <a class="nav-link" href="https://roundup.stlgame.dev" target="_blank" rel="noopener">STLGameDev Roundups</a>
+                        <a class="nav-link" href="https://www.stlgamejam.com/" target="_blank" rel="noopener">STL Gamejam</a>
                     </div>
-                </nav>
+                </div>
             </div>
-
+        </nav>
+        <main id="main" class="flex-grow-1">
+            <header class="title-band text-center" id="title">
+                <h1>{{ block "title" . }}{{ .Title }}{{ end }}</h1>
+                {{ with .Params.subtitle }}<p>{{ . }}</p>{{ end }}
+            </header>
             {{ block "header" . }}{{ end }}
-
-            <div class="container-fluid p-0 p-md-3">
-
-                <main class=" mh-100 mx-0  mx-md-3 h-100">
-                    {{ block "middle" . }}{{ end }}
-                    {{ block "main" . }}{{ end }}
-                </main>
-                <footer class="footer pt-3 mt-auto  ">
-                    {{ block "footer" . }}
-                    {{ partial "footer.html" (dict "menuID" "main" "page" .) }}
-                    {{ end }}
-                </footer>
+            <div class="site-content">
+                {{ block "main" . }}{{ end }}
             </div>
-        </div>
+        </main>
+        {{ partial "footer.html" . }}
     </div>
 </body>
-
 </html>

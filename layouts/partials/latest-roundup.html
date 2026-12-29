@@ -1,127 +1,111 @@
-<div class="card ">
-
+<aside class="card site-panel home-roundup">
     <div class="card-header">
-        <h4 class="card-title">
-            Latest Roundup
-        </h4>
+        <h2>Latest RoundUp</h2>
+        <a href="https://roundup.stlgame.dev/">Past Issues</a>
     </div>
-
-    <div class="card-body">
-
-        <div class="text-center">
-            <img width="120" height="120" {{ with resources.Get "images/stlgdru-logo.svg" }}src="{{ .RelPermalink }}" {{
-                end }} /><br />
-            <div id="roundup-spinner" class="spinner-border my-4" role="status">
-                <span class="visually-hidden">Loading...</span>
+    <div class="card-body vstack">
+        <div class="roundup-issue hstack">
+            {{ with resources.Get "images/stlgdru-logo.svg" }}
+            <img src="{{ .RelPermalink }}" alt="" width="80" height="80">
+            {{ end }}
+            <div>
+                <h3><a id="roundup-link" href="https://roundup.stlgame.dev/">Read the RoundUp</a></h3>
+                <time id="roundup-date" hidden></time>
             </div>
-            <p>
-                <small>The St. Louis Game Developer RoundUp is a monthly aggregation of news relevant to the St. Louis
-                    Game
-                    Development
-                    Community.</small>
-            </p>
         </div>
+        <p>Catch up on local games, upcoming events, and news from developers around St. Louis.</p>
+        <div class="roundup-subscribe mt-auto">
+            <p>Get St. Louis game dev news in your inbox once a month.</p>
+            <details id="roundup-signup">
+                <summary class="site-button d-flex">Subscribe by email</summary>
+                <form
+                    action="https://dev.us3.list-manage.com/subscribe/post?u=4b257a41c7f509a1c26ef99f0&amp;id=c120d5d29b&amp;f_id=004d1de2f0"
+                    method="post" id="mc-embedded-subscribe-form" name="mc-embedded-subscribe-form" class="validate"
+                    target="_self" novalidate="" data-form-init-time="">
 
-        <div class="text-end">
-            <a class="btn rounded btn-primary btn-sm" href="https://roundup.stlgame.dev" target="_blank">Past
-                RoundUps</a>
+                    <div class="mc-field-group pb-3">
+                        <label for="mce-EMAIL" class="form-label"><small>Email Address <span
+                                    class="asterisk color-yellow">*</span></small></label>
+                        <input type="email" name="EMAIL" class="form-control required email " id="mce-EMAIL" required=""
+                            value="" autocomplete="email">
+                    </div>
+
+                    <div class="mc-field-group pb-3">
+                        <label for="mce-FNAME" class="form-label"><small>First Name <span
+                                    class="asterisk color-yellow">*</span></small></label>
+                        <input type="text" name="FNAME" class="form-control required text float-righ" id="mce-FNAME" required=""
+                            value="" autocomplete="given-name">
+                    </div>
+
+                    <!-- Honeypot fields - bots fill these, humans don't see them -->
+                    <div style="position: absolute; left: -5000px; height: 0; width: 0; overflow: hidden;" aria-hidden="true">
+                        <label for="website_url">Website</label>
+                        <input type="text" name="website_url" id="website_url" placeholder="Your website" tabindex="-1" autocomplete="off">
+                    </div>
+                    <div style="position: absolute; left: -5000px; height: 0; width: 0; overflow: hidden;" aria-hidden="true">
+                        <label for="phone_number">Phone</label>
+                        <input type="tel" name="phone_number" id="phone_number" placeholder="Phone number" tabindex="-1" autocomplete="off">
+                    </div>
+                    <div style="position: absolute; left: -5000px; height: 0; width: 0; overflow: hidden;" aria-hidden="true">
+                        <label for="company_name">Company</label>
+                        <input type="text" name="company_name" id="company_name" placeholder="Company name" tabindex="-1" autocomplete="off">
+                    </div>
+
+                    <!-- Hidden fields for bot detection -->
+                    <input type="hidden" name="js_enabled" id="js_enabled" value="false">
+                    <input type="hidden" name="form_submit_time" id="form_submit_time" value="">
+
+                    <div hidden=""><input type="hidden" name="tags" value="10815031"></div>
+                    <div id="mce-responses" class="clear foot">
+                        <div class="response" id="mce-error-response" style="display: none;"></div>
+                        <div class="response" id="mce-success-response" style="display: none;"></div>
+                    </div>
+                    <div aria-hidden="true" style="position: absolute; left: -5000px;">
+                        <input type="text" name="b_4b257a41c7f509a1c26ef99f0_c120d5d29b" tabindex="-1" value="">
+                    </div>
+
+                    <div class="indicates-required color-yellow text-end"><small><span class="asterisk">*</span> indicates
+                            required</small></div>
+
+                    <div class="text-center">
+                        <input type="submit" name="subscribe" id="mc-embedded-subscribe"
+                            class="button btn btn-primary text-center" value="Subscribe">
+                    </div>
+
+                </form>
+            </details>
         </div>
-
     </div>
-
-    <div class="card-body border-top">
-
-        <p class="fs-5 pb-3 text-center color-purple">Subscribe to receive Monthly RoundUps in your Email</p>
-
-        <form
-            action="https://dev.us3.list-manage.com/subscribe/post?u=4b257a41c7f509a1c26ef99f0&amp;id=c120d5d29b&amp;f_id=004d1de2f0"
-            method="post" id="mc-embedded-subscribe-form" name="mc-embedded-subscribe-form" class="validate"
-            target="_self" novalidate="" data-form-init-time="">
-
-            <div class="mc-field-group pb-3">
-                <label for="mce-EMAIL" class="form-label"><small>Email Address <span
-                            class="asterisk color-yellow">*</span></small></label>
-                <input type="email" name="EMAIL" class="form-control required email " id="mce-EMAIL" required=""
-                    value="" autocomplete="email">
-            </div>
-
-            <div class="mc-field-group pb-3">
-                <label for="mce-FNAME" class="form-label"><small>First Name <span
-                            class="asterisk color-yellow">*</span></small></label>
-                <input type="text" name="FNAME" class="form-control required text float-righ" id="mce-FNAME" required=""
-                    value="" autocomplete="given-name">
-            </div>
-
-            <!-- Honeypot fields - bots fill these, humans don't see them -->
-            <div style="position: absolute; left: -5000px; height: 0; width: 0; overflow: hidden;" aria-hidden="true">
-                <label for="website_url">Website</label>
-                <input type="text" name="website_url" id="website_url" placeholder="Your website" tabindex="-1" autocomplete="off">
-            </div>
-            <div style="position: absolute; left: -5000px; height: 0; width: 0; overflow: hidden;" aria-hidden="true">
-                <label for="phone_number">Phone</label>
-                <input type="tel" name="phone_number" id="phone_number" placeholder="Phone number" tabindex="-1" autocomplete="off">
-            </div>
-            <div style="position: absolute; left: -5000px; height: 0; width: 0; overflow: hidden;" aria-hidden="true">
-                <label for="company_name">Company</label>
-                <input type="text" name="company_name" id="company_name" placeholder="Company name" tabindex="-1" autocomplete="off">
-            </div>
-
-            <!-- Hidden fields for bot detection -->
-            <input type="hidden" name="js_enabled" id="js_enabled" value="false">
-            <input type="hidden" name="form_submit_time" id="form_submit_time" value="">
-
-            <div hidden=""><input type="hidden" name="tags" value="10815031"></div>
-            <div id="mce-responses" class="clear foot">
-                <div class="response" id="mce-error-response" style="display: none;"></div>
-                <div class="response" id="mce-success-response" style="display: none;"></div>
-            </div>
-            <div aria-hidden="true" style="position: absolute; left: -5000px;">
-                <input type="text" name="b_4b257a41c7f509a1c26ef99f0_c120d5d29b" tabindex="-1" value="">
-            </div>
-
-            <div class="indicates-required color-yellow text-end"><small><span class="asterisk">*</span> indicates
-                    required</small></div>
-
-            <div class="text-center">
-                <input type="submit" name="subscribe" id="mc-embedded-subscribe"
-                    class="button btn btn-primary text-center" value="Subscribe">
-            </div>
-
-        </form>
-
-    </div>
-
-</div>
+</aside>
 
 <script>
-    async function getLatestRoundUp() {
+    // Keep the archive link usable if the latest issue is unavailable.
+    $.getJSON('https://roundup.stlgame.dev/index.json', function (issues) {
+        const issue = issues[0];
+        if (!issue || !issue.permalink?.startsWith('https://roundup.stlgame.dev/')) return;
 
-        const url = 'https://roundup.stlgame.dev/index.json'
+        $('#roundup-link').attr('href', issue.permalink).text('RoundUp № ' + issue.no);
+        const date = new Date(issue.created);
+        if (!isNaN(date)) {
+            $('#roundup-date').attr('datetime', issue.created).text(date.toLocaleDateString('en-US', {
+                dateStyle: 'long', timeZone: 'UTC'
+            })).removeAttr('hidden');
+        }
+    });
 
-        $.ajax({
-            url: url,
-            type: 'GET',
-            dataType: 'json',
-            success: function (data) {
-                let item = data[0];
-                let pubDate = new Date(item.created);
-                pubDate = pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
-                let issue = item.no;
-                const linkString = `<h4 ><a href="${item.permalink}">RoundUp № ${issue}</a></h4><p class="">${pubDate}</p><img src="https://raw.githubusercontent.com/AxolStudio/STLGameDevRoundUp/main/screenshots/issue-${issue}.png" class="img-fluid" />`;
-                $('#roundup-spinner').hide('fast', function () {
-                    $(this).replaceWith(linkString).show('fast');
-                });
-            },
-            error: function (err) {
-                console.error(err);
-            }
-        });
+    const signup = document.getElementById('roundup-signup');
+    const formHash = '#mc-embedded-subscribe-form';
+    function openSignup() {
+        signup.open = true;
+        // Move focus after the browser follows the form's fragment link.
+        requestAnimationFrame(() => document.getElementById('mce-EMAIL').focus({ preventScroll: true }));
     }
 
-    $(document).ready(function () {
-        getLatestRoundUp();
-        initAntiSpamProtection();
+    document.querySelector('a[href="' + formHash + '"]')?.addEventListener('click', openSignup);
+    window.addEventListener('load', () => {
+        if (location.hash === formHash) openSignup();
     });
+    initAntiSpamProtection();
 
     function initAntiSpamProtection() {
         const form = document.getElementById('mc-embedded-subscribe-form');

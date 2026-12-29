@@ -2,128 +2,13 @@
 // {{ $bgE := resources.Get "images/bg-edge.png" }}
 // {{ $bgER := resources.Get "images/bg-edge-r.png" }}
 
-.color-orange {
-    color: $color-orange;
-}
-
-.color-blue {
-    color: $color-blue;
-}
-
-.color-purple {
-    color: $color-purple;
-}
-
-.color-yellow {
-    color: $color-yellow ;
-}
-
-
-a { 
-    font-weight: $font-weight-bold;
-    text-decoration: none;
-    &:hover {
-        text-decoration: underline !important;
-    }
-}
-
-html,
-body {
-    height: 100%;
-    min-height: 100%;
-}
+.color-yellow { color: $color-yellow; }
 
 body {
-    background-image: url("{{ $bgE.RelPermalink }}"),
-    url("{{ $bgER.RelPermalink }}"),
-    url("{{ $bg.RelPermalink }}");
-    background-position:
-        left top,
-        right top,
-        left top;
-    background-repeat: repeat-y, repeat-y, repeat;
-
-}
-
-.card-body {
-    h1, h2, h3, h4, h5, h6 {
-        font-weight: $font-weight-bold;
-        color: $color-orange;
-        padding-top: 1rem;
-        padding-bottom:0.5rem;
-        border-bottom-width: 1px;
-        border-bottom-style: solid;
-        border-bottom-color: $color-purple;
-    }
-}
-
-.punctuation-icon {
-    position: absolute;
-    bottom: 1rem;
-    right: 1rem;
-}
-
-.border-color-orange {
-    border-color: $color-orange !important;
-}
-
-.list-unstyled li {
-    list-style-type: none !important;
-}
-
-ul:not(.nav)  {
-    list-style-type: square;
-}
-
-.indented {
-    h2 {
-        // padding: 1rem 2rem 0;
-    }
-
-    p {
-        // text-indent: 1em;
-            // padding: 0 3em;
-    }
-
-    ul {
-        // margin-inline-start: 4rem;
-
-        li::marker {
-            color: $color-orange;
-        }
-    }
-}
-
-.toc {
-    li::marker {
-        color: $color-orange;
-    }
-
-    top: 9rem;
-}
-
-.event-month:not(:last-of-type) {
-    border-bottom: 0.25rem solid $color-purple;
-    // padding-bottom: 1rem;
-}
-
-#core-container {
-    background-image: url("{{ $bg.RelPermalink }}");
-    margin: auto;
-    border-left: 0.25rem solid $color-purple;
-    border-right: 0.25rem solid $color-purple;
-
-    min-height: 100%;
-
-}
-
-#inner-block {
-    margin: 0;
-    padding: 0;
-    min-height: 100%;
-    // height:100%;
-
-    background-color: rgba(black, 0.5);
+    background: url("{{ $bgE.RelPermalink }}") left top repeat-y,
+                url("{{ $bgER.RelPermalink }}") right top repeat-y,
+                url("{{ $bg.RelPermalink }}") repeat;
+    background-color: var(--bs-body-bg);
 }
 
 .i:not(.btn) {
@@ -133,152 +18,198 @@ ul:not(.nav)  {
     --fa-secondary-color: #{scale-color($color-orange, $lightness: -33%)};
 }
 
-.simple-bar {
-    background-image: none !important;
-    background: rgba(shift-color($color-blue, 60%), 0.8);
+.site-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: .61em 1.19em;
+    background: $site-orange;
+    border: 1px solid #f8a744;
+    border-radius: 5px;
+    color: #100c06;
+    font-size: clamp(14px, 1.46vw, 18px);
+    font-weight: $btn-font-weight;
+    line-height: 1.25;
+    text-align: center;
 
+    &:hover { background: #ffb443; color: #100c06; text-decoration: none; }
+    &:focus-visible { outline: 3px solid white; outline-offset: 4px; }
+}
+
+.community-links {
+    grid-template-columns: 1fr 1.29fr;
+    gap: clamp(10px, 1.12vw, 16px);
+    max-width: 540px;
+    margin: 2px 0 4px;
+
+    a {
+        min-height: clamp(46px, 5.1vw, 62px);
+        gap: .42em;
+        padding: .68em .32em;
+        border-color: #ffffff42;
+        color: $site-navy;
+        font-size: clamp(14px, 1.68vw, 21px);
+        line-height: 1.18;
+        box-shadow: 0 4px #9e652d;
+        svg { font-size: 1.22em; }
+        &:active { transform: translateY(2px); }
+    }
+
+    .discord {
+        background: $site-pink;
+        box-shadow: 0 4px #943ca2;
+        &:hover { background: #eb7ee7; }
+    }
+}
+
+.event-detail {
+    gap: .64em;
+    line-height: 1.4;
+    svg { color: $site-orange; margin-top: .14em; flex: none; width: 1.15em; }
+    small { font-size: .93em; }
+    strong { font-weight: 730; }
+}
+
+html { scroll-padding-top: 6.5rem; }
+
+#core-container {
+    --gap: clamp(14px, 1.8vw, 24px);
+    --pad: clamp(16px, 2.15vw, 30px);
+    --inset: clamp(14px, 1.85vw, 24px);
+    width: 93%;
+    max-width: 1320px;
+    border-inline: 3px solid #bd33c4;
+    background: linear-gradient(#0008, #0008), url("{{ $bg.RelPermalink }}");
+    color: #fafaff;
+    font-size: clamp(16px, 1.53vw, 18px);
+    font-weight: 440;
+    overflow-wrap: anywhere;
+}
+
+.site-content { padding: var(--gap) var(--pad); color: #ebedff; }
+h1, h2, h3, p, ul.list-unstyled { margin: 0; }
+
+h2, h3, .card-header h3 {
+    color: #fafaff;
+    font-size: clamp(18px, 1.95vw, 26px);
+    font-weight: 735;
+    letter-spacing: -.018em;
+}
+
+h3 { color: #ee982e; font-size: clamp(18px, 2.09vw, 26px); }
+a {
+    color: #ee982e;
+    text-decoration: none;
+    font-weight: 735;
+    &:hover { color: $color-yellow; text-decoration: underline; }
+}
+
+.skip-link:focus {
+    z-index: 1100;
+    padding: .7rem;
 }
 
 #top-nav {
+    background: url("{{ $bg.RelPermalink }}");
+    border-bottom: 3px solid $site-border;
+    isolation: isolate;
 
-    .navbar-toggler {
-        background-color: black;
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        backdrop-filter: grayscale(1) brightness(1.5);
     }
 
-    .navbar {
-        background-image: none !important;
-        background-color: transparent !important;
-        /* Optional: if you need no color */
-        backdrop-filter: grayscale(100%) brightness(150%);
+    .top-nav-logo { width: clamp(150px, 21vw, 260px); height: auto; }
+    .nav-link {
+        color: #fafaff;
+        font-size: clamp(14px, 1.63vw, 20px);
+        font-weight: 540;
+        padding: .35em 0;
+        white-space: nowrap;
+        &[aria-current] { color: $site-orange; box-shadow: inset 0 -2px $site-orange; }
+        &:hover, &[aria-expanded="true"] { color: $color-yellow; text-decoration: none; }
     }
 
-    &.nav-scroller {
-        background-image: url("{{ $bg.RelPermalink }}");
-        border-bottom: 0.25rem solid $color-blue;
-        margin-top: 0;
-        margin-bottom: 0;
+    .navbar-collapse { gap: clamp(14px, 2.65vw, 38px); }
 
-    }
-
-
-    .nav-item {
-        // padding: 0 0.1rem;
-
-        .nav-link {
-            border-width: medium;
-            border-style: solid;
-            border-color: transparent;
-
-            &:hover {
-                background-color: black;
-                border-color: $link-hover-color-dark;
-            }
-
-            &.active {
-                background-color: $primary;
-                color: black;
-
-                border-color: transparent;
-            }
-        }
+    @include media-breakpoint-down(md) {
+        .navbar-collapse { max-height: 70vh; overflow-y: auto; }
+        .nav-link { width: 100%; text-align: left; font-size: 1rem; line-height: 32px; }
+        .dropdown-menu { position: static; }
     }
 }
 
-header {
-    max-width: 600px;
+.site-footer {
+    border-top: 1px solid $site-border;
+    margin-inline: var(--pad);
+    font-size: clamp(13px, 1.35vw, 17px);
+    color: $site-muted;
+    gap: 10px;
+    a { font-size: inherit; padding: .5em .65em; }
+    a[aria-current] { color: white; }
 }
 
-#home-header {
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: center center;
-    border-top: 0.25rem solid $color-blue;
-    border-bottom: 0.25rem solid $color-blue;
-    padding-top: 16rem;
+.title-band, .home-intro {
+    background: rgba(8, 14, 54, .93);
+    border-bottom: 2px solid $site-border;
 }
 
-#home-card {
-    background-color: rgba($color-blue, 0.5);
-    border-radius: 2rem;
-    // padding: 4rem;
-    backdrop-filter: brightness(30%) blur(2px);
-}
+.title-band {
+    padding: clamp(15px, 1.95vw, 25px) var(--pad);
+    text-wrap: balance;
 
-
-.card {
-    backdrop-filter: brightness(80%) grayscale(100%) saturate(50%);
-
-
-    .card-header {
-        border-bottom: 0.25rem solid $color-blue;
-        background: rgba(shift-color($color-blue, 20%), 0.8);
-        padding: 1rem 3rem;
-
+    h1 {
+        color: $site-pink;
+        font-size: clamp(23px, 3.25vw, 43px);
+        font-weight: 700;
+        line-height: 1.18;
+        letter-spacing: -.028em;
     }
-
-    .card-body {
-        background: rgba(shift-color($color-blue, 60%), 0.8);
-        // padding: 1rem 3rem;
-
-        // p ul dl {
-            //     max-width: 60rem;
-            // }
-    }
-
-    .card-footer {
-        border-top: 0.25rem solid $color-blue;
-        background: rgba(shift-color($color-blue, 20%), 0.8);
-        // padding: 1rem 3rem;
-    }
+    p { margin-top: .35em; color: $site-muted; }
 }
 
-.bg-blur-sm {
-    backdrop-filter: blur(5px);
+.site-panel {
+    --fa-secondary-opacity: .75;
+    position: static;
+    color: inherit;
+    overflow: hidden;
+    overflow-wrap: inherit;
+
+    small, .roundup-issue time { color: $site-muted; font-size: .9em; }
 }
 
-.bg-blur {
-    backdrop-filter: blur(10px);
+.card-header {
+    @extend .hstack, .flex-wrap, .justify-content-between;
+    gap: 4px 10px;
+    font-size: clamp(14px, 1.32vw, 16px);
+    h2 a { color: inherit; &:hover { color: $color-yellow; } }
+    time svg { margin-right: .25em; color: $site-orange; }
 }
 
-.bg-blur-lg {
-    backdrop-filter: blur(15px);
+:where(.site-panel) > .card-body, .site-panel.card-body {
+    gap: clamp(12px, 1.12vw, 18px);
+    text-wrap: pretty;
 }
 
-.navbar-toggler:focus {
-    box-shadow: 0 0 0 0;
+.summary-copy p + p { padding-top: .75em; }
+
+@media (max-width: 850px) {
+    #core-container { width: 95.4%; }
 }
 
-.navbar-toggler:active {
-    border: var(--bs-border-width) solid #444;
+@media (max-width: 700px) {
+    html { scroll-padding-top: 5rem; }
+    #core-container { width: 100%; border-inline-width: 2px; }
+    .site-footer { flex-direction: column; }
+    .title-band h1 { font-size: clamp(22px, 5.3vw, 30px); }
 }
 
-.top-nav-logo {
-    height: 100%;
-    width: auto;
-    max-height: 46px;
+@media (max-width: 440px) {
+    #core-container { --pad: 12px; --gap: 12px; }
 }
 
-@media (min-width: 576px) {
-    .top-nav-logo {
-        height: 46px;
-    }
-}
-
-@media (min-width: 992px) {
-    .top-nav-logo {
-        height: 64px;
-        width: 100%;
-        max-height: 64px;
-        display: inline !important;
-    }
-}
-
-pre  {
-    background-color: black;
-    padding: 1rem;
-    code {
-        word-break:normal;
-    }
-}
-
-
+@import "home";
+@import "pages";
